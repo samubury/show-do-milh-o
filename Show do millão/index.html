@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Show do Milhão</title>
+  <style>
+    /* Estilo geral da página. !padrão! */ 
+    
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #74818f, #081020);
+      color: #fff;
+      text-align: center;
+      min-height: 100vh;
+    }
+
+    h1 {
+      margin-top: 30px;
+      font-size: 3em;
+      color: #ada682;
+    }
+.timer {
+  font-size: 24px;
+  margin: 20px;
+  color: rgb(255, 255, 255);
+}
+
+    .container {
+      max-width: 800px;
+      margin: 30px auto;
+      padding: 20px;
+      background-color: rgba(94, 238, 149, 0.05);
+      border: 2px solid #ffffff;
+      border-radius: 15px;
+    }
+
+    .pergunta {
+      font-size: 1.5em;
+      margin: 20px 0;
+    }
+
+    .alternativas {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .alternativas button {
+      padding: 12px;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background-color: #1c7293;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .alternativas button:hover {
+      background-color: #168aad;
+    }
+
+    .ajudas {
+      margin: 20px 0;
+    }
+
+    .ajudas button {
+      margin: 5px;
+      padding: 10px;
+      border-radius: 10px;
+      background-color: #69a0c9;
+      color: #000;
+      cursor: pointer;
+      transition: 0.3s;
+      border: none;
+    }
+
+    .ajudas button:disabled {
+      background-color: gray;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      font-size: 1.2em;
+      margin: 15px;
+    }
+
+    .progresso {
+      font-size: 1em;
+      margin: 10px 0;
+      color: #d4d4d4;
+    }
+
+    .botao-reiniciar {
+      margin-top: 20px;
+      background-color: #5fb1d8;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<!--o progresso das perguntas (quantas ja foram respondidas)-->
+<body>
+  <div class="timer">Tempo restante: <span id="tempo">15</span> segundos</div>
+<div id="mensagem"></div>
+
+  <h1>Show da Codificação 👨🏼‍💻📚 </h1>
+  <div class="container">
+    <div class="progresso" id="progresso"></div>
+    <div class="pergunta" id="pergunta">Carregando pergunta...</div>
+    <div class="alternativas" id="alternativas"></div>
+<!-- as funçoes dos botão-->
+    <div class="ajudas">
+      <button onclick="ajudaPular()" id="btnPular">⏭️ Pular</button>
+      <button onclick="ajudaCartas()" id="btnCartas">❌ Eliminar</button>
+      <button onclick="ajudaUniversitarios()" id="btnUniversitarios">🎓 Universitários</button>
+    </div>
+
+    <div class="feedback" id="feedback"></div>
+    <button class="botao-reiniciar" onclick="reiniciarJogo()">🔁 Reiniciar Jogo</button>
+  </div>
+
+  <script>
+    
+  // banco de perguntas. não fiz o json
+    const perguntas = [
+      
+    {
+      pergunta: "Qual o país mais novo do mundo?",
+      alternativas: ["timor lest", "kosovo", "montenegro", "sudão do sul"],
+      correta: 3
+    },
+      {
+        pergunta: "Quantos planetas existem no sistema solar?",
+        alternativas: ["7", "8", "9", "10"],
+        correta: 1
+      },
+      {
+        pergunta: "quantos livros tem a biblia",
+        alternativas: ["66", "63", "88", "nenhuma das alternativas"],
+        correta: 0
+      },
+      {
+        pergunta: "Quem escreveu 'Dom Casmurro'?",
+        alternativas: ["Machado de Assis", "José de Alencar", "Carlos Drummond", "Clarice Lispector"],
+        correta: 0
+      },
+      {
+        pergunta: "Qual elemento químico tem o símbolo O?",
+        alternativas: ["Ouro", "Osmio", "Oxigênio", "Óxido"],
+        correta: 2
+      },
+      {
+        pergunta: "Em que continente fica o Egito?",
+        alternativas: ["Ásia", "Europa", "África", "América"],
+        correta: 2
+      },
+      {
+        pergunta: "Qual o nome que Jacó deu ao lugar onde sonhou com Deus?",
+        alternativas: ["betuel", "luz", "betel",],
+        correta: 0
+      },
+      {
+        pergunta: "Quais discípulos perguntaram a Jesus se podiam fazer descer fogo do céu?",
+        alternativas: ["joão e tiago?", "pedro e joão?", "tiago e pedro", "eliseu e moises?",],
+        correta: 1
+      },
+      {
+        pergunta: "Qual era o nome da serpente de bronze que Moisés tinha feito?",
+        alternativas: ["aserá", "leviatã", "neustã", "nenhuma das alternativas",],
+        correta: 2
+      },
+
+      {
+        pergunta: "Qual o livro da Bíblia que termina com um ponto de interrogação?",
+        alternativas: ["jonas", "joel", "judas", "nenhuma das alternativas",],
+        correta: 0
+      },
+    ];
+    // a contagem que não funcionou, espero poder integrar no ssitema
+function iniciarContagem() {
+  tempo = 15;
+  document.getElementById("tempo").textContent = tempo;
+
+  intervalo = setInterval(() => {
+    tempo--;
+    document.getElementById("tempo").textContent = tempo;
+
+    if (tempo <= 0) {
+      clearInterval(intervalo);
+      mostrarMensagem("⏰ Tempo esgotado!");
+      proximaPergunta();
+    }
+  }, 1000);
+}
+
+    let indiceAtual = 0;
+    let pontuacao = 0;
+    let pulos = 1;
+    let cartas = 1;
+    let universitarios = 1;
+function iniciarContagem() {
+  tempo = 15;
+  document.getElementById("tempo").textContent = tempo;
+
+  intervalo = setInterval(() => {
+    tempo--;
+    document.getElementById("tempo").textContent = tempo;
+
+    if (tempo <= 0) {
+      clearInterval(intervalo);
+      mostrarMensagem("⏰ Tempo esgotado!");
+      proximaPergunta();
+    }
+  }, 1000);
+}
+function mostrarMensagem(msg) {
+  document.getElementById("mensagem").textContent = msg;
+}
+
+    // Carrega a pergunta atual
+    function mostrarPergunta() {
+      const p = perguntas[indiceAtual];
+      document.getElementById("pergunta").textContent = p.pergunta;
+
+      // Limpa e recria os botões de alternativas
+      const divAlternativas = document.getElementById("alternativas");
+      divAlternativas.innerHTML = "";
+      p.alternativas.forEach((alt, i) => {
+        const botao = document.createElement("button");
+        botao.textContent = `${String.fromCharCode(65 + i)}. ${alt}`;
+        botao.onclick = () => verificarResposta(i);
+        divAlternativas.appendChild(botao);
+      });
+
+      document.getElementById("feedback").textContent = "";
+      atualizarProgresso();
+    }
+
+    // Verifica se a resposta está correta
+    function verificarResposta(indiceEscolhido) {
+      const correta = perguntas[indiceAtual].correta;
+      const feedback = document.getElementById("feedback");
+
+      if (indiceEscolhido === correta) {
+        pontuacao++;
+        feedback.textContent = "✅ Resposta correta!";
+      } else {
+        feedback.textContent = `❌ Resposta errada! A certa era: ${String.fromCharCode(65 + correta)}.`;
+      }
+
+      // Vai para a próxima pergunta após os 2 segundos
+      setTimeout(() => {
+        indiceAtual++;
+        if (indiceAtual < perguntas.length) {
+          mostrarPergunta();
+        } else {
+          encerrarJogo();
+        }
+      }, 2000);
+    }
+
+    // Mostra o progresso atual do jogo
+    function atualizarProgresso() {
+      document.getElementById("progresso").textContent =
+        `Pergunta ${indiceAtual + 1} de ${perguntas.length} | Pontuação: ${pontuacao}`;
+    }
+
+    // essa vai ser a ajuda ou melhpor, Pular pergunta
+    function ajudaPular() {
+      if (pulos > 0) {
+        pulos--;
+        indiceAtual++;
+        document.getElementById("btnPular").disabled = true;
+        if (indiceAtual < perguntas.length) {
+          mostrarPergunta();
+        } else {
+          encerrarJogo();
+        }
+      }
+    }
+
+    // AJUDA: Eliminar duas alternativas incorretas
+    function ajudaCartas() {
+      if (cartas > 0) {
+        cartas--;
+        document.getElementById("btnCartas").disabled = true;
+        const correta = perguntas[indiceAtual].correta;
+        const botoes = document.querySelectorAll("#alternativas button");
+        let removidos = 0;
+        for (let i = 0; i < botoes.length; i++) {
+          if (i !== correta && removidos < 2) {
+            botoes[i].style.display = "none";
+            removidos++;
+          }
+        }
+      }
+    }
+
+    // AJUDA: Universitários (dão um palpite, pode ser certo ou não)
+    function ajudaUniversitarios() {
+      if (universitarios > 0) {
+        universitarios--;
+        document.getElementById("btnUniversitarios").disabled = true;
+        const palpite = Math.random() < 0.7
+          ? perguntas[indiceAtual].correta
+          : Math.floor(Math.random() * 4);
+        alert("Os universitários acham que a resposta é: " + String.fromCharCode(65 + palpite));
+      }
+    }
+
+    // Reinicia o jogo
+    function reiniciarJogo() {
+      indiceAtual = 0;
+      pontuacao = 0;
+      pulos = 1;
+      cartas = 1;
+      universitarios = 1;
+      document.getElementById("btnPular").disabled = false;
+      document.getElementById("btnCartas").disabled = false;
+      document.getElementById("btnUniversitarios").disabled = false;
+      mostrarPergunta();
+    }
+
+    // Mostra mensagem final
+    function encerrarJogo() {
+      document.getElementById("pergunta").textContent = "🏁 Fim de jogo!";
+      document.getElementById("alternativas").innerHTML = "";
+      document.getElementById("feedback").textContent = `Você acertou ${pontuacao} de ${perguntas.length} perguntas.`;
+      document.getElementById("progresso").textContent = "";
+    }
+    // Inicia o jogo na primeira pergunta
+    mostrarPergunta();
+  </script>
+</body>
+
+</html>

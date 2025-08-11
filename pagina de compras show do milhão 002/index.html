@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Loja do Milhão</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎁 Loja do Milhão</h1>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#carrinho">Carrinho</a>
+    </nav>
+  </header>
+
+  <section id="produtos" class="produtos-container">
+    <!-- Produto 1 -->
+    <div class="produto">
+      <img src="images.jpeg" alt="placa de video">
+      <h2>Placa de Vídeo RTX 4090</h2>
+      <p>Preço: <strong>12.000 pontos</strong></p>
+      <button onclick="adicionarAoCarrinho('Placa de Vídeo RTX 4090', 120000)">Adicionar ao Carrinho</button>
+    </div>
+
+    <!-- Produto 2 -->
+    <div class="produto">
+      <img src="19-LG-UltraWide.jpg" alt="Monitor 4K">
+      <h2>Monitor 4K Ultrawide</h2>
+      <p>Preço: <strong>8.000 pontos</strong></p>
+      <button onclick="adicionarAoCarrinho('Monitor 4K Ultrawide', 80000)">Adicionar ao Carrinho</button>
+    </div>
+
+    <!-- Produto 3 -->
+    <div class="produto">
+      <img src="331483cdbd0340baaba07f6a9678d179.webp" alt="Cadeira">
+      <h2>Cadeira Ergonômica Gamer</h2>
+      <p>Preço: <strong>6.000 pontos</strong></p>
+      <button onclick="adicionarAoCarrinho('Cadeira Ergonômica Gamer', 65000)">Adicionar ao Carrinho</button>
+    </div>
+
+    <!-- Produto 4 -->
+    <div class="produto">
+      <img src="mouse_gamer_led_usb_2_0_3_botoes_1200dpi_22586_1_6827badca20b3637e7242f4f0205cb44.webp" alt="Mouse">
+      <h2>Mouse Gamer RGB</h2>
+      <p>Preço: <strong>5.000 pontos</strong></p>
+      <button onclick="adicionarAoCarrinho('Mouse Gamer RGB', 30000)">Adicionar ao Carrinho</button>
+    </div>
+  </section>
+
+  <section id="carrinho" class="carrinho-container">
+    <h2>🛒 Carrinho de Troca</h2>
+    <ul id="lista-carrinho"></ul>
+    <p><strong>Total:</strong> <span id="total">0</span> pontos</p>
+    <button onclick="finalizarTroca()">Trocar Itens</button>
+  </section>
+
+  <footer>
+    <p>© 2025 Loja do Milhão. </p>
+    <h3>entre em contato no nosso gmail comercial</h3>
+    <h4> silvoshowdomilhão7@gmail.com</h4>
+    <h3>nossas redes visinha</h3>
+    samuel.reis7 
+  
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
